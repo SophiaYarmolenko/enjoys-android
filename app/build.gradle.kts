@@ -72,4 +72,7 @@ dependencies {
 
     // Chrome Custom Tabs for OAuth
     implementation("androidx.browser:browser:1.8.0")
+
+    // Encrypted storage for tokens
+    implementation("androidx.security:security-crypto:1.1.0-alpha06")
 }

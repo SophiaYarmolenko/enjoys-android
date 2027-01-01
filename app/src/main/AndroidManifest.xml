@@ -17,6 +17,9 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- TODO: Migrate to Android App Links (HTTPS verified deep links) to prevent
+                 other apps from intercepting the OAuth callback. Requires hosting a
+                 /.well-known/assetlinks.json file on the callback domain. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
