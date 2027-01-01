@@ -3,11 +3,11 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:name=".EnjoysApp"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:label="Enjoy's"
         android:supportsRtl="true"
         android:theme="@style/Theme.Enjoys"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="false">
         <activity
             android:name=".MainActivity"
             android:exported="true"
