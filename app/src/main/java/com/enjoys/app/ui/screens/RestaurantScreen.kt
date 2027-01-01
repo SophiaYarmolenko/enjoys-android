@@ -60,7 +60,6 @@ fun RestaurantScreen(restaurantId: String, navController: NavController, vm: Res
     if (r == null) return
 
     Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        // Cover image placeholder
         Box(
             modifier = Modifier.fillMaxWidth().height(220.dp).background(CardBg),
             contentAlignment = Alignment.Center
@@ -75,7 +74,6 @@ fun RestaurantScreen(restaurantId: String, navController: NavController, vm: Res
             } else {
                 Text(r.name.first().toString(), fontSize = 64.sp, fontWeight = FontWeight.Black, color = Coral.copy(alpha = 0.3f))
             }
-            // Back button
             IconButton(
                 onClick = { navController.popBackStack() },
                 modifier = Modifier.align(Alignment.TopStart).padding(start = 12.dp, top = 40.dp)
@@ -93,7 +91,6 @@ fun RestaurantScreen(restaurantId: String, navController: NavController, vm: Res
                 Text(r.description, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextSecondary, lineHeight = 20.sp)
             }
 
-            // Discounts
             if (r.activeDiscounts.isNotEmpty()) {
                 Spacer(Modifier.height(16.dp))
                 Text("Active offers", fontWeight = FontWeight.Black, fontSize = 17.sp)
@@ -125,7 +122,6 @@ fun RestaurantScreen(restaurantId: String, navController: NavController, vm: Res
                 }
             }
 
-            // Menu button
             Spacer(Modifier.height(16.dp))
             Button(
                 onClick = { navController.navigate(Screen.Menu.createRoute(restaurantId)) },
@@ -136,7 +132,6 @@ fun RestaurantScreen(restaurantId: String, navController: NavController, vm: Res
                 Text("View menu", fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
             }
 
-            // Working hours
             if (r.workingHours.isNotEmpty()) {
                 Spacer(Modifier.height(20.dp))
                 Text("Working hours", fontWeight = FontWeight.Black, fontSize = 17.sp)
@@ -159,7 +154,6 @@ fun RestaurantScreen(restaurantId: String, navController: NavController, vm: Res
                 }
             }
 
-            // Address
             Spacer(Modifier.height(20.dp))
             Text("Address", fontWeight = FontWeight.Black, fontSize = 17.sp)
             Spacer(Modifier.height(6.dp))

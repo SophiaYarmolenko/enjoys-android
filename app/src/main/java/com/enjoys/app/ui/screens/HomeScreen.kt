@@ -61,7 +61,6 @@ fun HomeScreen(
         modifier = Modifier.fillMaxSize()
     ) {
       item {
-        // Header
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -74,7 +73,6 @@ fun HomeScreen(
                 modifier = Modifier.height(50.dp).offset(y = 16.dp)
             )
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                // Location badge
                 Row(
                     modifier = Modifier
                         .shadow(4.dp, RoundedCornerShape(99.dp))
@@ -86,7 +84,6 @@ fun HomeScreen(
                     Text("\uD83D\uDCCD", fontSize = 13.sp)
                     Text("Krakow", fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = Dark)
                 }
-                // Avatar
                 Box(
                     modifier = Modifier.size(36.dp).clip(CircleShape).background(Coral)
                         .clickable { navController.navigate(Screen.Account.route) },
@@ -101,9 +98,7 @@ fun HomeScreen(
 
         Spacer(Modifier.height(14.dp))
 
-        // Loyalty card
         if (isLoggedIn) {
-            // Logged-in state: show filled card with user info
             Box(
                 modifier = Modifier
                     .padding(horizontal = 20.dp)
@@ -115,7 +110,6 @@ fun HomeScreen(
                     .clickable { navController.navigate(Screen.QrCode.createRoute("MEMBER")) }
                     .padding(16.dp)
             ) {
-                // Top row: brand + badge
                 Row(
                     modifier = Modifier.fillMaxWidth().align(Alignment.TopCenter),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -131,7 +125,6 @@ fun HomeScreen(
                             .padding(horizontal = 9.dp, vertical = 4.dp)
                     )
                 }
-                // Center content: user avatar + email
                 Column(
                     modifier = Modifier.align(Alignment.Center).offset(y = (-8).dp),
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -152,7 +145,6 @@ fun HomeScreen(
                         color = Color.White, lineHeight = 20.sp
                     )
                 }
-                // Bottom: show QR CTA
                 Text(
                     "Tap to show QR code",
                     fontSize = 13.sp, fontWeight = FontWeight.Black, color = Dark,
@@ -163,7 +155,6 @@ fun HomeScreen(
                 )
             }
         } else {
-            // Logged-out state: prompt to log in
             Box(
                 modifier = Modifier
                     .padding(horizontal = 20.dp)
@@ -175,7 +166,6 @@ fun HomeScreen(
                     .clickable { navController.navigate(Screen.Account.route) }
                     .padding(16.dp)
             ) {
-                // Top row: brand + badge
                 Row(
                     modifier = Modifier.fillMaxWidth().align(Alignment.TopCenter),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -191,7 +181,6 @@ fun HomeScreen(
                             .padding(horizontal = 9.dp, vertical = 4.dp)
                     )
                 }
-                // Center content
                 Column(
                     modifier = Modifier.align(Alignment.Center).offset(y = (-12).dp),
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -207,7 +196,6 @@ fun HomeScreen(
                     Text("Log in or join our club", fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, lineHeight = 20.sp)
                     Text("to use best available offers", fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, lineHeight = 20.sp)
                 }
-                // Bottom: CTA button
                 Text(
                     "Log in / Join",
                     fontSize = 13.sp, fontWeight = FontWeight.Black, color = Dark,
@@ -221,7 +209,6 @@ fun HomeScreen(
 
         Spacer(Modifier.height(14.dp))
 
-        // Explore places button
         Row(modifier = Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Button(
                 onClick = { navController.navigate(Screen.Search.route) },
@@ -242,23 +229,17 @@ fun HomeScreen(
                 androidx.compose.foundation.Canvas(modifier = Modifier.size(24.dp)) {
                     val s = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                     val w = size.width; val h = size.height
-                    // Box lid
                     drawRect(Color.White, topLeft = androidx.compose.ui.geometry.Offset(w * 0.15f, h * 0.38f), size = androidx.compose.ui.geometry.Size(w * 0.7f, h * 0.17f), style = s)
-                    // Box body
                     drawRect(Color.White, topLeft = androidx.compose.ui.geometry.Offset(w * 0.22f, h * 0.55f), size = androidx.compose.ui.geometry.Size(w * 0.56f, h * 0.3f), style = s)
-                    // Ribbon vertical
                     drawLine(Color.White, androidx.compose.ui.geometry.Offset(w * 0.5f, h * 0.38f), androidx.compose.ui.geometry.Offset(w * 0.5f, h * 0.85f), strokeWidth = 2.dp.toPx())
-                    // Bow left
                     val bowLeft = Path().apply { moveTo(w * 0.5f, h * 0.38f); cubicTo(w * 0.35f, h * 0.1f, w * 0.15f, h * 0.18f, w * 0.28f, h * 0.38f) }
                     drawPath(bowLeft, Color.White, style = s)
-                    // Bow right
                     val bowRight = Path().apply { moveTo(w * 0.5f, h * 0.38f); cubicTo(w * 0.65f, h * 0.1f, w * 0.85f, h * 0.18f, w * 0.72f, h * 0.38f) }
                     drawPath(bowRight, Color.White, style = s)
                 }
             }
         }
 
-        // Hot offers section
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 32.dp, bottom = 12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -275,9 +256,8 @@ fun HomeScreen(
             )
         }
 
-      } // end of header item
+      }
 
-        // 2-column grid
         val chunked = nearby.chunked(2)
         items(chunked) { row ->
             Row(
@@ -293,7 +273,6 @@ fun HomeScreen(
                         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                     ) {
                         Column {
-                            // Image placeholder with heart
                             Box(modifier = Modifier.fillMaxWidth().height(120.dp).background(CardBg)) {
                                 if (r.coverPhotoUrl != null) {
                                     AsyncImage(
@@ -310,7 +289,6 @@ fun HomeScreen(
                                         modifier = Modifier.align(Alignment.Center)
                                     )
                                 }
-                                // Heart icon
                                 val isFav = r.id in favoriteIds
                                 Box(
                                     modifier = Modifier
@@ -338,13 +316,11 @@ fun HomeScreen(
                                 }
                             }
                             Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
-                                // Name + type
                                 Text(r.name, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
                                 Text(
                                     "${r.type}${if (r.distanceMeters != null) " · ${String.format("%.1f", r.distanceMeters!! / 1000)} km" else ""}",
                                     fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = TextSecondary
                                 )
-                                // Discount badges
                                 if (r.activeDiscounts.isNotEmpty()) {
                                     Spacer(Modifier.height(8.dp))
                                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -377,7 +353,6 @@ fun HomeScreen(
                         }
                     }
                 }
-                // Fill empty space if odd number
                 if (row.size == 1) { Spacer(Modifier.weight(1f)) }
             }
         }
@@ -405,6 +380,6 @@ fun HomeScreen(
         }
 
         Spacer(Modifier.height(100.dp))
-      } // end of footer item
+      }
     }
 }

@@ -217,7 +217,6 @@ private fun FavoriteCard(
             modifier = Modifier.padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Restaurant image or placeholder
             Box(
                 modifier = Modifier
                     .size(64.dp)
@@ -268,7 +267,6 @@ private fun FavoriteCard(
                 }
             }
 
-            // Remove button (alternative to swipe)
             IconButton(onClick = onRemove) {
                 Icon(
                     Icons.Default.Favorite,

@@ -87,7 +87,6 @@ fun MenuScreen(restaurantId: String, navController: NavController, vm: MenuViewM
                         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
                     ) {
                         Row(modifier = Modifier.padding(14.dp)) {
-                            // Dish image placeholder
                             if (dish.photoUrl != null) {
                                 AsyncImage(
                                     model = dish.photoUrl,

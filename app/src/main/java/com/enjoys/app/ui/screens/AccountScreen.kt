@@ -57,7 +57,6 @@ private fun LoggedInContent(email: String?) {
             .padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Avatar with first letter of email
         val initial = email?.firstOrNull()?.uppercase() ?: "?"
         Box(
             modifier = Modifier
@@ -89,7 +88,6 @@ private fun LoggedInContent(email: String?) {
 
         Spacer(Modifier.height(28.dp))
 
-        // Card type info
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(14.dp),
@@ -114,7 +112,6 @@ private fun LoggedInContent(email: String?) {
 
         Spacer(Modifier.height(24.dp))
 
-        // Sign out button
         OutlinedButton(
             onClick = { AuthManager.signOut() },
             modifier = Modifier.fillMaxWidth().height(48.dp),

@@ -56,9 +56,6 @@ object AuthManager {
         _email.value = prefs.getString(KEY_EMAIL, null)
     }
 
-    /**
-     * Opens Chrome Custom Tab with Cognito hosted UI, forcing Google as IdP.
-     */
     fun signIn(context: Context) {
         val uri = Uri.parse(AUTH_DOMAIN).buildUpon()
             .appendPath("oauth2")
@@ -74,19 +71,12 @@ object AuthManager {
         customTabsIntent.launchUrl(context, uri)
     }
 
-    /**
-     * Extracts the authorization code from the callback URI.
-     * Returns null if the URI doesn't contain a code.
-     */
     fun extractCode(uri: Uri?): String? {
         if (uri == null) return null
         if (uri.scheme != "enjoys" || uri.host != "callback") return null
         return uri.getQueryParameter("code")
     }
 
-    /**
-     * Exchanges the authorization code for tokens via Cognito's /oauth2/token endpoint.
-     */
     suspend fun exchangeCode(code: String): Boolean = withContext(Dispatchers.IO) {
         try {
             val formBody = FormBody.Builder()
@@ -107,7 +97,6 @@ object AuthManager {
             val body = response.body?.string() ?: return@withContext false
             val tokenResponse = gson.fromJson(body, TokenResponse::class.java)
 
-            // Decode email from id_token JWT
             val email = decodeEmailFromJwt(tokenResponse.idToken)
 
             prefs.edit()
@@ -128,10 +117,6 @@ object AuthManager {
 
     fun getEmail(): String? = prefs.getString(KEY_EMAIL, null)
 
-    /**
-     * Extracts the "sub" claim from the id_token JWT.
-     * This is the Cognito user ID used as X-User-Id header.
-     */
     fun getUserId(): String? {
         val idToken = prefs.getString(KEY_ID_TOKEN, null) ?: return null
         return decodeClaimFromJwt(idToken, "sub")

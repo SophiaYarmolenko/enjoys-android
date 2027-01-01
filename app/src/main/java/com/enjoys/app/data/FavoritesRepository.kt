@@ -6,10 +6,6 @@ import com.enjoys.app.data.model.RestaurantSearchResult
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/**
- * Singleton repository that holds the user's favorite restaurant IDs and full list.
- * Shared across ViewModels so heart-icon state stays consistent on all screens.
- */
 object FavoritesRepository {
 
     private val _favoriteIds = MutableStateFlow<Set<String>>(emptySet())
@@ -67,7 +63,6 @@ object FavoritesRepository {
             _favoriteIds.value = currentIds + restaurantId
             try {
                 RetrofitClient.api.addFavorite(userId, restaurantId)
-                // Reload to get full restaurant data for the favorites list
                 load()
             } catch (e: Exception) {
                 // Rollback on failure

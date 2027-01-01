@@ -58,9 +58,6 @@ class QrCodeViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
     }
 
     companion object {
-        /**
-         * Generates a QR code bitmap from the given payload string using ZXing.
-         */
         fun generateQrBitmap(payload: String, size: Int = 800): Bitmap {
             val hints = mapOf(
                 EncodeHintType.MARGIN to 1,

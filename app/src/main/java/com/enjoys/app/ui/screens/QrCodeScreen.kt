@@ -44,7 +44,6 @@ fun QrCodeScreen(
             .background(Color.White),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Top bar
         TopAppBar(
             title = { },
             navigationIcon = {
@@ -61,7 +60,6 @@ fun QrCodeScreen(
 
         Spacer(Modifier.height(24.dp))
 
-        // Restaurant brand
         Text(
             "enjoy's",
             fontSize = 28.sp,
@@ -71,7 +69,6 @@ fun QrCodeScreen(
 
         Spacer(Modifier.height(8.dp))
 
-        // Card type badge
         Text(
             cardType.uppercase(),
             fontSize = 12.sp,
@@ -88,7 +85,6 @@ fun QrCodeScreen(
 
         Spacer(Modifier.height(32.dp))
 
-        // QR code area
         Box(
             modifier = Modifier
                 .padding(horizontal = 40.dp)
@@ -143,7 +139,6 @@ fun QrCodeScreen(
 
         Spacer(Modifier.height(24.dp))
 
-        // Instructions text
         Text(
             "Show this QR code to the staff\nwhen you visit the restaurant",
             fontSize = 14.sp,
@@ -155,7 +150,6 @@ fun QrCodeScreen(
 
         Spacer(Modifier.weight(1f))
 
-        // Close button at bottom
         Button(
             onClick = { navController.popBackStack() },
             modifier = Modifier

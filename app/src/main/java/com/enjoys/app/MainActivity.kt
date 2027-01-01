@@ -17,7 +17,6 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        // Handle callback if app was launched via deep link
         handleAuthCallback(intent)
 
         setContent {

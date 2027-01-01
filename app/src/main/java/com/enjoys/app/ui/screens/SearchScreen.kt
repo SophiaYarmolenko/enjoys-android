@@ -51,7 +51,6 @@ fun SearchScreen(
     val isLoggedIn by AuthManager.isLoggedIn.collectAsState()
 
     Column(modifier = Modifier.fillMaxSize()) {
-        // Header
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -73,7 +72,6 @@ fun SearchScreen(
 
         Spacer(Modifier.height(14.dp))
 
-        // Search field
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
@@ -100,7 +98,6 @@ fun SearchScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        // Filter chips
         Row(
             modifier = Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -140,7 +137,6 @@ fun SearchScreen(
                         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
                     ) {
                         Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                            // Restaurant avatar
                             if (r.coverPhotoUrl != null) {
                                 AsyncImage(
                                     model = r.coverPhotoUrl,
@@ -174,7 +170,6 @@ fun SearchScreen(
                                     fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = TextSecondary
                                 )
                                 Text(r.address, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = TextMuted, maxLines = 1)
-                                // Discount badges
                                 if (r.activeDiscounts.isNotEmpty()) {
                                     Spacer(Modifier.height(8.dp))
                                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -195,7 +190,6 @@ fun SearchScreen(
                                     }
                                 }
                             }
-                            // Heart icon
                             val isFav = r.id in favoriteIds
                             IconButton(
                                 onClick = {
