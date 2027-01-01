@@ -10,6 +10,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -25,20 +27,28 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import com.enjoys.app.data.auth.AuthManager
 import com.enjoys.app.data.model.RestaurantSearchResult
 import com.enjoys.app.navigation.Screen
 import com.enjoys.app.ui.theme.*
+import com.enjoys.app.ui.viewmodel.FavoritesViewModel
 import com.enjoys.app.ui.viewmodel.SearchViewModel
 
 val FILTER_CHIPS = listOf("All", "Pizzeria", "Cafe", "Sushi", "Bar", "Breakfast", "Student")
 
 @Composable
-fun SearchScreen(navController: NavController, vm: SearchViewModel = viewModel()) {
+fun SearchScreen(
+    navController: NavController,
+    vm: SearchViewModel = viewModel(),
+    favVm: FavoritesViewModel = viewModel()
+) {
     var query by remember { mutableStateOf("") }
     var selectedFilter by remember { mutableStateOf("All") }
     val results by vm.results.collectAsState()
     val loading by vm.loading.collectAsState()
     val error by vm.error.collectAsState()
+    val favoriteIds by favVm.favoriteIds.collectAsState()
+    val isLoggedIn by AuthManager.isLoggedIn.collectAsState()
 
     Column(modifier = Modifier.fillMaxSize()) {
         // Header
@@ -184,6 +194,24 @@ fun SearchScreen(navController: NavController, vm: SearchViewModel = viewModel()
                                         }
                                     }
                                 }
+                            }
+                            // Heart icon
+                            val isFav = r.id in favoriteIds
+                            IconButton(
+                                onClick = {
+                                    if (isLoggedIn) {
+                                        favVm.toggleFavorite(r.id)
+                                    } else {
+                                        navController.navigate(Screen.Account.route)
+                                    }
+                                }
+                            ) {
+                                Icon(
+                                    if (isFav) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+                                    contentDescription = if (isFav) "Remove from favorites" else "Add to favorites",
+                                    tint = Coral,
+                                    modifier = Modifier.size(22.dp)
+                                )
                             }
                         }
                     }

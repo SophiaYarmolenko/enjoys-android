@@ -64,6 +64,12 @@ dependencies {
     // Image loading
     implementation("io.coil-kt:coil-compose:2.7.0")
 
+    // QR code generation
+    implementation("com.google.zxing:core:3.5.3")
+
     // Google Fonts for Nunito
     implementation("androidx.compose.ui:ui-text-google-fonts")
+
+    // Chrome Custom Tabs for OAuth
+    implementation("androidx.browser:browser:1.8.0")
 }

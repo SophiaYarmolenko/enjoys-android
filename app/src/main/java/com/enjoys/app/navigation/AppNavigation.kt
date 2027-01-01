@@ -39,6 +39,9 @@ sealed class Screen(val route: String, val label: String) {
     data object Menu : Screen("menu/{id}", "Menu") {
         fun createRoute(id: String) = "menu/$id"
     }
+    data object QrCode : Screen("qrcode/{cardType}", "QR Code") {
+        fun createRoute(cardType: String) = "qrcode/$cardType"
+    }
 }
 
 val bottomNavItems = listOf(Screen.Home, Screen.Search, Screen.Favorites, Screen.Account)
@@ -108,6 +111,12 @@ fun AppNavigation() {
                 arguments = listOf(navArgument("id") { type = NavType.StringType })
             ) { entry ->
                 MenuScreen(entry.arguments?.getString("id") ?: "", navController)
+            }
+            composable(
+                Screen.QrCode.route,
+                arguments = listOf(navArgument("cardType") { type = NavType.StringType })
+            ) { entry ->
+                QrCodeScreen(entry.arguments?.getString("cardType") ?: "MEMBER", navController)
             }
         }
     }

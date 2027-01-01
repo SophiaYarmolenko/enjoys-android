@@ -36,6 +36,23 @@ interface ApiService {
         @Query("cardType") cardType: String
     ): QrCodeData
 
+    @GET("mobile/favorites")
+    suspend fun getFavorites(
+        @Header("X-User-Id") userId: String
+    ): List<RestaurantSearchResult>
+
+    @POST("mobile/favorites/{restaurantId}")
+    suspend fun addFavorite(
+        @Header("X-User-Id") userId: String,
+        @Path("restaurantId") restaurantId: String
+    )
+
+    @DELETE("mobile/favorites/{restaurantId}")
+    suspend fun removeFavorite(
+        @Header("X-User-Id") userId: String,
+        @Path("restaurantId") restaurantId: String
+    )
+
     companion object {
         // Debug builds use emulator localhost proxy; release builds use production
         val BASE_URL: String = BuildConfig.API_BASE_URL
