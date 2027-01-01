@@ -21,12 +21,23 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import androidx.compose.ui.res.stringResource
+import com.enjoys.app.R
 import com.enjoys.app.data.model.RestaurantDetail
 import com.enjoys.app.navigation.Screen
 import com.enjoys.app.ui.theme.*
 import com.enjoys.app.ui.viewmodel.RestaurantViewModel
 
-private val DAYS = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+@Composable
+private fun dayNames() = listOf(
+    stringResource(R.string.day_mon),
+    stringResource(R.string.day_tue),
+    stringResource(R.string.day_wed),
+    stringResource(R.string.day_thu),
+    stringResource(R.string.day_fri),
+    stringResource(R.string.day_sat),
+    stringResource(R.string.day_sun)
+)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -49,10 +60,10 @@ fun RestaurantScreen(restaurantId: String, navController: NavController, vm: Res
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Text(error ?: "Restaurant not found", fontWeight = FontWeight.Bold, color = TextSecondary)
+            Text(error ?: stringResource(R.string.restaurant_not_found), fontWeight = FontWeight.Bold, color = TextSecondary)
             Spacer(Modifier.height(12.dp))
             TextButton(onClick = { navController.popBackStack() }) {
-                Text("Go back", color = Coral, fontWeight = FontWeight.ExtraBold)
+                Text(stringResource(R.string.go_back), color = Coral, fontWeight = FontWeight.ExtraBold)
             }
         }
         return
@@ -79,7 +90,7 @@ fun RestaurantScreen(restaurantId: String, navController: NavController, vm: Res
                 modifier = Modifier.align(Alignment.TopStart).padding(start = 12.dp, top = 40.dp)
                     .size(40.dp).clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = 0.94f))
             ) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back", tint = Dark)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), tint = Dark)
             }
         }
 
@@ -93,7 +104,7 @@ fun RestaurantScreen(restaurantId: String, navController: NavController, vm: Res
 
             if (r.activeDiscounts.isNotEmpty()) {
                 Spacer(Modifier.height(16.dp))
-                Text("Active offers", fontWeight = FontWeight.Black, fontSize = 17.sp)
+                Text(stringResource(R.string.active_offers), fontWeight = FontWeight.Black, fontSize = 17.sp)
                 Spacer(Modifier.height(8.dp))
                 r.activeDiscounts.forEach { d ->
                     Card(
@@ -105,7 +116,7 @@ fun RestaurantScreen(restaurantId: String, navController: NavController, vm: Res
                             val badge = when (d.discountType) {
                                 "PERCENTAGE" -> "-${d.value?.toInt()}%"
                                 "FIXED_AMOUNT" -> "-${d.value} PLN"
-                                else -> "Free"
+                                else -> stringResource(R.string.discount_free)
                             }
                             Text(
                                 badge,
@@ -129,24 +140,25 @@ fun RestaurantScreen(restaurantId: String, navController: NavController, vm: Res
                 shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = Coral)
             ) {
-                Text("View menu", fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
+                Text(stringResource(R.string.view_menu), fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
             }
 
             if (r.workingHours.isNotEmpty()) {
                 Spacer(Modifier.height(20.dp))
-                Text("Working hours", fontWeight = FontWeight.Black, fontSize = 17.sp)
+                Text(stringResource(R.string.working_hours), fontWeight = FontWeight.Black, fontSize = 17.sp)
                 Spacer(Modifier.height(8.dp))
                 Card(
                     shape = RoundedCornerShape(14.dp),
                     colors = CardDefaults.cardColors(containerColor = Color.White)
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
+                        val days = dayNames()
                         r.workingHours.sortedBy { it.dayOfWeek }.forEach { wh ->
                             Row(
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
-                                Text(DAYS.getOrElse(wh.dayOfWeek) { "?" }, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+                                Text(days.getOrElse(wh.dayOfWeek) { "?" }, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
                                 Text("${wh.openTime} - ${wh.closeTime}", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextSecondary)
                             }
                         }
@@ -155,12 +167,12 @@ fun RestaurantScreen(restaurantId: String, navController: NavController, vm: Res
             }
 
             Spacer(Modifier.height(20.dp))
-            Text("Address", fontWeight = FontWeight.Black, fontSize = 17.sp)
+            Text(stringResource(R.string.address_label), fontWeight = FontWeight.Black, fontSize = 17.sp)
             Spacer(Modifier.height(6.dp))
             Text(r.address, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextSecondary)
             if (r.phone != null) {
                 Spacer(Modifier.height(12.dp))
-                Text("Phone", fontWeight = FontWeight.Black, fontSize = 17.sp)
+                Text(stringResource(R.string.phone_label), fontWeight = FontWeight.Black, fontSize = 17.sp)
                 Spacer(Modifier.height(4.dp))
                 Text(r.phone, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Coral)
             }

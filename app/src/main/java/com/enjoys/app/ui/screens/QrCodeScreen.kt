@@ -23,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import androidx.compose.ui.res.stringResource
+import com.enjoys.app.R
 import com.enjoys.app.ui.theme.*
 import com.enjoys.app.ui.viewmodel.QrCodeViewModel
 
@@ -50,7 +52,7 @@ fun QrCodeScreen(
                 IconButton(onClick = { navController.popBackStack() }) {
                     Icon(
                         Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Back",
+                        contentDescription = stringResource(R.string.back),
                         tint = Dark
                     )
                 }
@@ -117,7 +119,7 @@ fun QrCodeScreen(
                         Spacer(Modifier.height(16.dp))
                         TextButton(onClick = { vm.loadQrCode() }) {
                             Text(
-                                "Retry",
+                                stringResource(R.string.retry),
                                 color = Coral,
                                 fontWeight = FontWeight.ExtraBold
                             )
@@ -127,7 +129,7 @@ fun QrCodeScreen(
                 qrBitmap != null -> {
                     Image(
                         bitmap = qrBitmap!!.asImageBitmap(),
-                        contentDescription = "QR Code",
+                        contentDescription = stringResource(R.string.qr_code_content_description),
                         contentScale = ContentScale.Fit,
                         modifier = Modifier
                             .fillMaxSize()
@@ -140,7 +142,7 @@ fun QrCodeScreen(
         Spacer(Modifier.height(24.dp))
 
         Text(
-            "Show this QR code to the staff\nwhen you visit the restaurant",
+            stringResource(R.string.qr_code_instruction),
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             color = TextSecondary,
@@ -160,7 +162,7 @@ fun QrCodeScreen(
             colors = ButtonDefaults.buttonColors(containerColor = Dark),
             elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
         ) {
-            Text("Close", fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
+            Text(stringResource(R.string.close), fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
         }
     }
 }

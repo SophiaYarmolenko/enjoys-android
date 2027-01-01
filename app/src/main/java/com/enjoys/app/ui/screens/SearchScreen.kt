@@ -27,6 +27,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import androidx.compose.ui.res.stringResource
+import com.enjoys.app.R
 import com.enjoys.app.data.auth.AuthManager
 import com.enjoys.app.data.model.RestaurantSearchResult
 import com.enjoys.app.navigation.Screen
@@ -34,7 +36,17 @@ import com.enjoys.app.ui.theme.*
 import com.enjoys.app.ui.viewmodel.FavoritesViewModel
 import com.enjoys.app.ui.viewmodel.SearchViewModel
 
-val FILTER_CHIPS = listOf("All", "Pizzeria", "Cafe", "Sushi", "Bar", "Breakfast", "Student")
+data class FilterChip(val key: String, val labelRes: Int)
+
+val FILTER_CHIPS = listOf(
+    FilterChip("All", R.string.filter_all),
+    FilterChip("Pizzeria", R.string.filter_pizzeria),
+    FilterChip("Cafe", R.string.filter_cafe),
+    FilterChip("Sushi", R.string.filter_sushi),
+    FilterChip("Bar", R.string.filter_bar),
+    FilterChip("Breakfast", R.string.filter_breakfast),
+    FilterChip("Student", R.string.filter_student),
+)
 
 @Composable
 fun SearchScreen(
@@ -56,7 +68,7 @@ fun SearchScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("Search", fontSize = 26.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp)
+            Text(stringResource(R.string.search_title), fontSize = 26.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp)
             Row(
                 modifier = Modifier
                     .shadow(4.dp, RoundedCornerShape(99.dp))
@@ -66,7 +78,7 @@ fun SearchScreen(
                 horizontalArrangement = Arrangement.spacedBy(5.dp)
             ) {
                 Text("\uD83D\uDCCD", fontSize = 13.sp)
-                Text("Krakow", fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = Dark)
+                Text(stringResource(R.string.location_krakow), fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = Dark)
             }
         }
 
@@ -75,11 +87,11 @@ fun SearchScreen(
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
-            placeholder = { Text("Name, cuisine, dish...", fontWeight = FontWeight.Bold, color = TextMuted, fontSize = 15.sp) },
+            placeholder = { Text(stringResource(R.string.search_placeholder), fontWeight = FontWeight.Bold, color = TextMuted, fontSize = 15.sp) },
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
             shape = RoundedCornerShape(16.dp),
             singleLine = true,
-            leadingIcon = { Icon(Icons.Outlined.Search, "Search", tint = TextMuted) },
+            leadingIcon = { Icon(Icons.Outlined.Search, stringResource(R.string.search_title), tint = TextMuted) },
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = Coral,
                 unfocusedBorderColor = Color.Transparent,
@@ -90,7 +102,7 @@ fun SearchScreen(
             trailingIcon = {
                 if (query.isNotBlank()) {
                     TextButton(onClick = { vm.search(query, selectedFilter) }) {
-                        Text("Go", color = Coral, fontWeight = FontWeight.Black)
+                        Text(stringResource(R.string.search_go), color = Coral, fontWeight = FontWeight.Black)
                     }
                 }
             }
@@ -103,15 +115,15 @@ fun SearchScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             FILTER_CHIPS.forEach { chip ->
-                val isSelected = selectedFilter == chip
+                val isSelected = selectedFilter == chip.key
                 Text(
-                    chip,
+                    stringResource(chip.labelRes),
                     fontSize = 13.sp, fontWeight = FontWeight.ExtraBold,
                     color = if (isSelected) Color.White else Dark,
                     modifier = Modifier
                         .clip(RoundedCornerShape(99.dp))
                         .background(if (isSelected) Coral else Color.White)
-                        .clickable { selectedFilter = chip; vm.search(query, chip) }
+                        .clickable { selectedFilter = chip.key; vm.search(query, chip.key) }
                         .padding(horizontal = 16.dp, vertical = 9.dp)
                 )
             }
@@ -177,7 +189,7 @@ fun SearchScreen(
                                             val badge = when (d.discountType) {
                                                 "PERCENTAGE" -> "-${d.value?.toInt()}%"
                                                 "FIXED_AMOUNT" -> "-${d.value?.toInt()}"
-                                                else -> "Free"
+                                                else -> stringResource(R.string.discount_free)
                                             }
                                             Text(
                                                 badge,
@@ -202,7 +214,7 @@ fun SearchScreen(
                             ) {
                                 Icon(
                                     if (isFav) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
-                                    contentDescription = if (isFav) "Remove from favorites" else "Add to favorites",
+                                    contentDescription = if (isFav) stringResource(R.string.remove_from_favorites) else stringResource(R.string.add_to_favorites),
                                     tint = Coral,
                                     modifier = Modifier.size(22.dp)
                                 )
@@ -219,7 +231,7 @@ fun SearchScreen(
                             Text(error!!, fontWeight = FontWeight.Bold, color = TextSecondary)
                             Spacer(Modifier.height(12.dp))
                             TextButton(onClick = { vm.search(query, selectedFilter) }) {
-                                Text("Retry", color = Coral, fontWeight = FontWeight.ExtraBold)
+                                Text(stringResource(R.string.retry), color = Coral, fontWeight = FontWeight.ExtraBold)
                             }
                         }
                     }
@@ -229,9 +241,9 @@ fun SearchScreen(
                             modifier = Modifier.fillMaxWidth().padding(vertical = 40.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            Text("No restaurants found", fontWeight = FontWeight.Black, fontSize = 16.sp)
+                            Text(stringResource(R.string.no_restaurants_found), fontWeight = FontWeight.Black, fontSize = 16.sp)
                             Spacer(Modifier.height(4.dp))
-                            Text("Try a different search", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = TextMuted)
+                            Text(stringResource(R.string.try_different_search), fontWeight = FontWeight.Bold, fontSize = 14.sp, color = TextMuted)
                         }
                     }
                 }

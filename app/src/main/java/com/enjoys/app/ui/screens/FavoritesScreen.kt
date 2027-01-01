@@ -24,6 +24,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
+import androidx.compose.ui.res.stringResource
+import com.enjoys.app.R
 import com.enjoys.app.data.auth.AuthManager
 import com.enjoys.app.data.model.RestaurantSearchResult
 import com.enjoys.app.navigation.Screen
@@ -36,7 +38,7 @@ fun FavoritesScreen(navController: NavController, vm: FavoritesViewModel = viewM
 
     Column(modifier = Modifier.fillMaxSize().padding(top = 16.dp)) {
         Text(
-            "Favorites",
+            stringResource(R.string.favorites_title),
             style = MaterialTheme.typography.headlineLarge,
             modifier = Modifier.padding(horizontal = 20.dp)
         )
@@ -80,7 +82,7 @@ private fun FavoritesContent(navController: NavController, vm: FavoritesViewMode
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        error ?: "Something went wrong",
+                        error ?: stringResource(R.string.something_went_wrong),
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp,
                         color = TextSecondary,
@@ -93,7 +95,7 @@ private fun FavoritesContent(navController: NavController, vm: FavoritesViewMode
                         colors = ButtonDefaults.buttonColors(containerColor = Coral),
                         modifier = Modifier.height(44.dp)
                     ) {
-                        Text("Retry", fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
+                        Text(stringResource(R.string.retry), fontWeight = FontWeight.ExtraBold, fontSize = 14.sp)
                     }
                 }
             }
@@ -110,14 +112,14 @@ private fun FavoritesContent(navController: NavController, vm: FavoritesViewMode
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        "No favorites yet",
+                        stringResource(R.string.no_favorites_yet),
                         fontWeight = FontWeight.Black,
                         fontSize = 17.sp,
                         textAlign = TextAlign.Center
                     )
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "Browse restaurants and tap \u2661 to save your favorites here.",
+                        stringResource(R.string.favorites_empty_hint),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
                         color = TextSecondary,
@@ -136,7 +138,7 @@ private fun FavoritesContent(navController: NavController, vm: FavoritesViewMode
                         colors = ButtonDefaults.buttonColors(containerColor = Coral),
                         modifier = Modifier.height(48.dp)
                     ) {
-                        Text("Explore restaurants", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+                        Text(stringResource(R.string.explore_restaurants), fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
                     }
                 }
             }
@@ -176,7 +178,7 @@ private fun FavoritesContent(navController: NavController, vm: FavoritesViewMode
                             ) {
                                 Icon(
                                     Icons.Default.Delete,
-                                    contentDescription = "Remove",
+                                    contentDescription = stringResource(R.string.remove),
                                     tint = Color.White,
                                     modifier = Modifier.size(24.dp)
                                 )
@@ -259,7 +261,10 @@ private fun FavoriteCard(
                 if (restaurant.activeDiscounts.isNotEmpty()) {
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        "${restaurant.activeDiscounts.size} active offer${if (restaurant.activeDiscounts.size > 1) "s" else ""}",
+                        if (restaurant.activeDiscounts.size > 1)
+                            stringResource(R.string.active_offers_count_plural, restaurant.activeDiscounts.size)
+                        else
+                            stringResource(R.string.active_offers_count, restaurant.activeDiscounts.size),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = Coral
@@ -270,7 +275,7 @@ private fun FavoriteCard(
             IconButton(onClick = onRemove) {
                 Icon(
                     Icons.Default.Favorite,
-                    contentDescription = "Remove from favorites",
+                    contentDescription = stringResource(R.string.remove_from_favorites),
                     tint = Coral,
                     modifier = Modifier.size(22.dp)
                 )
@@ -292,14 +297,14 @@ private fun FavoritesPlaceholder(navController: NavController) {
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
-                "Save your favorite places",
+                stringResource(R.string.save_your_favorite_places),
                 fontWeight = FontWeight.Black,
                 fontSize = 17.sp,
                 textAlign = TextAlign.Center
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                "Sign up to keep track of restaurants you love and get notified about their offers.",
+                stringResource(R.string.favorites_placeholder_hint),
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
                 color = TextSecondary,
@@ -318,7 +323,7 @@ private fun FavoritesPlaceholder(navController: NavController) {
                 colors = ButtonDefaults.buttonColors(containerColor = Coral),
                 modifier = Modifier.height(48.dp)
             ) {
-                Text("Sign up", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
+                Text(stringResource(R.string.sign_up), fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
             }
         }
     }

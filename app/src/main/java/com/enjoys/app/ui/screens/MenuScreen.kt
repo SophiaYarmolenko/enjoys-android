@@ -20,6 +20,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import androidx.compose.ui.res.stringResource
+import com.enjoys.app.R
 import com.enjoys.app.data.model.MenuResponse
 import com.enjoys.app.ui.theme.*
 import com.enjoys.app.ui.viewmodel.MenuViewModel
@@ -35,10 +37,10 @@ fun MenuScreen(restaurantId: String, navController: NavController, vm: MenuViewM
         containerColor = Bg,
         topBar = {
             TopAppBar(
-                title = { Text("Menu", fontWeight = FontWeight.Black) },
+                title = { Text(stringResource(R.string.menu_title), fontWeight = FontWeight.Black) },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back))
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Bg)
@@ -56,10 +58,10 @@ fun MenuScreen(restaurantId: String, navController: NavController, vm: MenuViewM
         if (m == null) {
             Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(error ?: "Menu not available", fontWeight = FontWeight.Bold, color = TextSecondary)
+                    Text(error ?: stringResource(R.string.menu_not_available), fontWeight = FontWeight.Bold, color = TextSecondary)
                     Spacer(Modifier.height(12.dp))
                     TextButton(onClick = { vm.load() }) {
-                        Text("Retry", color = Coral, fontWeight = FontWeight.ExtraBold)
+                        Text(stringResource(R.string.retry), color = Coral, fontWeight = FontWeight.ExtraBold)
                     }
                 }
             }
@@ -145,7 +147,7 @@ fun MenuScreen(restaurantId: String, navController: NavController, vm: MenuViewM
                                 if (!dish.allergens.isNullOrEmpty()) {
                                     Spacer(Modifier.height(4.dp))
                                     Text(
-                                        "Allergens: ${dish.allergens.joinToString(", ")}",
+                                        stringResource(R.string.allergens_label, dish.allergens.joinToString(", ")),
                                         fontSize = 11.sp, fontWeight = FontWeight.Bold, color = TextMuted
                                     )
                                 }

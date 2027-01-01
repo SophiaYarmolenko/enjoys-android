@@ -15,6 +15,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavType
@@ -23,6 +24,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.enjoys.app.R
 import com.enjoys.app.ui.screens.*
 import com.enjoys.app.ui.theme.Coral
 import com.enjoys.app.ui.theme.Dark
@@ -60,6 +62,13 @@ fun AppNavigation() {
                 NavigationBar(containerColor = Color.White, tonalElevation = 0.dp) {
                     bottomNavItems.forEach { screen ->
                         val selected = currentDestination?.hierarchy?.any { it.route == screen.route } == true
+                        val labelText = when (screen) {
+                            Screen.Home -> stringResource(R.string.tab_home)
+                            Screen.Search -> stringResource(R.string.tab_search)
+                            Screen.Favorites -> stringResource(R.string.tab_favorites)
+                            Screen.Account -> stringResource(R.string.tab_account)
+                            else -> screen.label
+                        }
                         NavigationBarItem(
                             selected = selected,
                             onClick = {
@@ -75,9 +84,9 @@ fun AppNavigation() {
                                     Screen.Favorites -> Icons.Outlined.FavoriteBorder
                                     else -> Icons.Outlined.Person
                                 }
-                                Icon(icon, contentDescription = screen.label)
+                                Icon(icon, contentDescription = labelText)
                             },
-                            label = { Text(screen.label, style = MaterialTheme.typography.labelSmall) },
+                            label = { Text(labelText, style = MaterialTheme.typography.labelSmall) },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = Coral,
                                 selectedTextColor = Coral,

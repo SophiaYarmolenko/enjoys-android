@@ -16,6 +16,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.enjoys.app.R
 import com.enjoys.app.data.auth.AuthManager
 import com.enjoys.app.ui.theme.*
 
@@ -31,7 +33,7 @@ fun AccountScreen() {
             .padding(top = 16.dp)
     ) {
         Text(
-            "Account",
+            stringResource(R.string.account_title),
             style = MaterialTheme.typography.headlineLarge,
             modifier = Modifier.padding(horizontal = 20.dp)
         )
@@ -71,7 +73,7 @@ private fun LoggedInContent(email: String?) {
         Spacer(Modifier.height(16.dp))
 
         Text(
-            email ?: "Unknown",
+            email ?: stringResource(R.string.unknown_user),
             fontWeight = FontWeight.Black,
             fontSize = 18.sp,
             textAlign = TextAlign.Center
@@ -80,7 +82,7 @@ private fun LoggedInContent(email: String?) {
         Spacer(Modifier.height(6.dp))
 
         Text(
-            "Signed in with Google",
+            stringResource(R.string.signed_in_with_google),
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             color = TextSecondary
@@ -95,13 +97,13 @@ private fun LoggedInContent(email: String?) {
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    "Your loyalty card",
+                    stringResource(R.string.your_loyalty_card),
                     fontWeight = FontWeight.Black,
                     fontSize = 15.sp
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "Show your QR code at participating restaurants to earn visits and unlock rewards.",
+                    stringResource(R.string.loyalty_card_description),
                     fontSize = 13.sp,
                     fontWeight = FontWeight.Bold,
                     color = TextSecondary,
@@ -118,7 +120,7 @@ private fun LoggedInContent(email: String?) {
             shape = RoundedCornerShape(14.dp),
             border = ButtonDefaults.outlinedButtonBorder(enabled = true),
         ) {
-            Text("Sign out", fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = Dark)
+            Text(stringResource(R.string.sign_out), fontWeight = FontWeight.ExtraBold, fontSize = 15.sp, color = Dark)
         }
     }
 }
@@ -147,7 +149,7 @@ private fun SignInContent(onSignIn: () -> Unit) {
         Spacer(Modifier.height(16.dp))
 
         Text(
-            "Join Enjoy's",
+            stringResource(R.string.join_enjoys),
             fontWeight = FontWeight.Black,
             fontSize = 22.sp,
             textAlign = TextAlign.Center
@@ -156,7 +158,7 @@ private fun SignInContent(onSignIn: () -> Unit) {
         Spacer(Modifier.height(8.dp))
 
         Text(
-            "Create an account to unlock your loyalty card, save favorites, and access exclusive discounts.",
+            stringResource(R.string.sign_in_description),
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             color = TextSecondary,
@@ -173,7 +175,7 @@ private fun SignInContent(onSignIn: () -> Unit) {
             colors = ButtonDefaults.buttonColors(containerColor = Coral),
             elevation = ButtonDefaults.buttonElevation(defaultElevation = 8.dp)
         ) {
-            Text("Sign in with Google", fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
+            Text(stringResource(R.string.sign_in_with_google), fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
         }
     }
 }

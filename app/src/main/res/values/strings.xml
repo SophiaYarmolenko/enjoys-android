@@ -1,4 +1,93 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Enjoy\'s</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_home">Home</string>
+    <string name="tab_search">Search</string>
+    <string name="tab_favorites">Favorites</string>
+    <string name="tab_account">Account</string>
+
+    <!-- Home screen -->
+    <string name="logo_content_description">Enjoy\'s</string>
+    <string name="location_krakow">Krakow</string>
+    <string name="card_member">MEMBER</string>
+    <string name="tap_to_show_qr">Tap to show QR code</string>
+    <string name="member_fallback">Member</string>
+    <string name="log_in_or_join">Log in or join our club</string>
+    <string name="to_use_best_offers">to use best available offers</string>
+    <string name="log_in_join">Log in / Join</string>
+    <string name="explore_places">Explore places</string>
+    <string name="hot_offers">Hot offers</string>
+    <string name="see_all">See all</string>
+    <string name="remove_from_favorites">Remove from favorites</string>
+    <string name="add_to_favorites">Add to favorites</string>
+    <string name="discount_free">Free</string>
+    <string name="more_discounts">+%1$d more</string>
+    <string name="retry">Retry</string>
+
+    <!-- Search screen -->
+    <string name="search_title">Search</string>
+    <string name="search_placeholder">Name, cuisine, dish…</string>
+    <string name="search_go">Go</string>
+    <string name="filter_all">All</string>
+    <string name="filter_pizzeria">Pizzeria</string>
+    <string name="filter_cafe">Cafe</string>
+    <string name="filter_sushi">Sushi</string>
+    <string name="filter_bar">Bar</string>
+    <string name="filter_breakfast">Breakfast</string>
+    <string name="filter_student">Student</string>
+    <string name="no_restaurants_found">No restaurants found</string>
+    <string name="try_different_search">Try a different search</string>
+
+    <!-- Restaurant screen -->
+    <string name="back">Back</string>
+    <string name="restaurant_not_found">Restaurant not found</string>
+    <string name="go_back">Go back</string>
+    <string name="active_offers">Active offers</string>
+    <string name="view_menu">View menu</string>
+    <string name="working_hours">Working hours</string>
+    <string name="day_mon">Mon</string>
+    <string name="day_tue">Tue</string>
+    <string name="day_wed">Wed</string>
+    <string name="day_thu">Thu</string>
+    <string name="day_fri">Fri</string>
+    <string name="day_sat">Sat</string>
+    <string name="day_sun">Sun</string>
+    <string name="address_label">Address</string>
+    <string name="phone_label">Phone</string>
+
+    <!-- Menu screen -->
+    <string name="menu_title">Menu</string>
+    <string name="menu_not_available">Menu not available</string>
+    <string name="allergens_label">Allergens: %1$s</string>
+
+    <!-- Favorites screen -->
+    <string name="favorites_title">Favorites</string>
+    <string name="something_went_wrong">Something went wrong</string>
+    <string name="no_favorites_yet">No favorites yet</string>
+    <string name="favorites_empty_hint">Browse restaurants and tap \u2661 to save your favorites here.</string>
+    <string name="explore_restaurants">Explore restaurants</string>
+    <string name="remove">Remove</string>
+    <string name="active_offers_count">%1$d active offer</string>
+    <string name="active_offers_count_plural">%1$d active offers</string>
+    <string name="save_your_favorite_places">Save your favorite places</string>
+    <string name="favorites_placeholder_hint">Sign up to keep track of restaurants you love and get notified about their offers.</string>
+    <string name="sign_up">Sign up</string>
+
+    <!-- Account screen -->
+    <string name="account_title">Account</string>
+    <string name="unknown_user">Unknown</string>
+    <string name="signed_in_with_google">Signed in with Google</string>
+    <string name="your_loyalty_card">Your loyalty card</string>
+    <string name="loyalty_card_description">Show your QR code at participating restaurants to earn visits and unlock rewards.</string>
+    <string name="sign_out">Sign out</string>
+    <string name="join_enjoys">Join Enjoy\'s</string>
+    <string name="sign_in_description">Create an account to unlock your loyalty card, save favorites, and access exclusive discounts.</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+
+    <!-- QR Code screen -->
+    <string name="qr_code_content_description">QR Code</string>
+    <string name="qr_code_instruction">Show this QR code to the staff\nwhen you visit the restaurant</string>
+    <string name="close">Close</string>
 </resources>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Enjoy\'s</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_home">Головна</string>
+    <string name="tab_search">Пошук</string>
+    <string name="tab_favorites">Обране</string>
+    <string name="tab_account">Акаунт</string>
+
+    <!-- Home screen -->
+    <string name="logo_content_description">Enjoy\'s</string>
+    <string name="location_krakow">Краків</string>
+    <string name="card_member">УЧАСНИК</string>
+    <string name="tap_to_show_qr">Натисніть, щоб показати QR код</string>
+    <string name="member_fallback">Учасник</string>
+    <string name="log_in_or_join">Увійдіть або приєднайтесь</string>
+    <string name="to_use_best_offers">щоб користуватись найкращими пропозиціями</string>
+    <string name="log_in_join">Увійти / Приєднатись</string>
+    <string name="explore_places">Знайти заклади</string>
+    <string name="hot_offers">Гарячі пропозиції</string>
+    <string name="see_all">Дивитися все</string>
+    <string name="remove_from_favorites">Видалити з обраного</string>
+    <string name="add_to_favorites">Додати до обраного</string>
+    <string name="discount_free">Безкоштовно</string>
+    <string name="more_discounts">+%1$d ще</string>
+    <string name="retry">Повторити</string>
+
+    <!-- Search screen -->
+    <string name="search_title">Пошук</string>
+    <string name="search_placeholder">Назва, кухня, страва…</string>
+    <string name="search_go">Шукати</string>
+    <string name="filter_all">Усі</string>
+    <string name="filter_pizzeria">Піцерія</string>
+    <string name="filter_cafe">Кафе</string>
+    <string name="filter_sushi">Суші</string>
+    <string name="filter_bar">Бар</string>
+    <string name="filter_breakfast">Сніданки</string>
+    <string name="filter_student">Студентські</string>
+    <string name="no_restaurants_found">Ресторанів не знайдено</string>
+    <string name="try_different_search">Спробуйте інший пошук</string>
+
+    <!-- Restaurant screen -->
+    <string name="back">Назад</string>
+    <string name="restaurant_not_found">Ресторан не знайдено</string>
+    <string name="go_back">Повернутися</string>
+    <string name="active_offers">Активні пропозиції</string>
+    <string name="view_menu">Переглянути меню</string>
+    <string name="working_hours">Години роботи</string>
+    <string name="day_mon">Пн</string>
+    <string name="day_tue">Вт</string>
+    <string name="day_wed">Ср</string>
+    <string name="day_thu">Чт</string>
+    <string name="day_fri">Пт</string>
+    <string name="day_sat">Сб</string>
+    <string name="day_sun">Нд</string>
+    <string name="address_label">Адреса</string>
+    <string name="phone_label">Телефон</string>
+
+    <!-- Menu screen -->
+    <string name="menu_title">Меню</string>
+    <string name="menu_not_available">Меню недоступне</string>
+    <string name="allergens_label">Алергени: %1$s</string>
+
+    <!-- Favorites screen -->
+    <string name="favorites_title">Обране</string>
+    <string name="something_went_wrong">Щось пішло не так</string>
+    <string name="no_favorites_yet">Ще немає обраних</string>
+    <string name="favorites_empty_hint">Переглядайте ресторани та натискайте \u2661, щоб зберегти обране тут.</string>
+    <string name="explore_restaurants">Знайти ресторани</string>
+    <string name="remove">Видалити</string>
+    <string name="active_offers_count">%1$d активна пропозиція</string>
+    <string name="active_offers_count_plural">%1$d активних пропозицій</string>
+    <string name="save_your_favorite_places">Збережіть улюблені місця</string>
+    <string name="favorites_placeholder_hint">Зареєструйтесь, щоб відстежувати улюблені ресторани та отримувати сповіщення про їхні пропозиції.</string>
+    <string name="sign_up">Зареєструватися</string>
+
+    <!-- Account screen -->
+    <string name="account_title">Акаунт</string>
+    <string name="unknown_user">Невідомо</string>
+    <string name="signed_in_with_google">Увійшли через Google</string>
+    <string name="your_loyalty_card">Ваша картка лояльності</string>
+    <string name="loyalty_card_description">Покажіть QR код у ресторанах-партнерах, щоб накопичувати візити та отримувати нагороди.</string>
+    <string name="sign_out">Вийти</string>
+    <string name="join_enjoys">Приєднуйтесь до Enjoy\'s</string>
+    <string name="sign_in_description">Створіть акаунт, щоб отримати картку лояльності, зберігати обране та мати доступ до ексклюзивних знижок.</string>
+    <string name="sign_in_with_google">Увійти через Google</string>
+
+    <!-- QR Code screen -->
+    <string name="qr_code_content_description">QR код</string>
+    <string name="qr_code_instruction">Покажіть цей QR код персоналу\nпід час відвідування ресторану</string>
+    <string name="close">Закрити</string>
+</resources>

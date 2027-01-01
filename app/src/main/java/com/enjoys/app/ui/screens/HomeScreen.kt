@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
+import androidx.compose.ui.res.stringResource
 import com.enjoys.app.data.auth.AuthManager
 import com.enjoys.app.data.model.RestaurantSearchResult
 import com.enjoys.app.navigation.Screen
@@ -68,7 +69,7 @@ fun HomeScreen(
         ) {
             Image(
                 painter = painterResource(R.drawable.enjoy_logo),
-                contentDescription = "Enjoy's",
+                contentDescription = stringResource(R.string.logo_content_description),
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.height(50.dp).offset(y = 16.dp)
             )
@@ -82,7 +83,7 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(5.dp)
                 ) {
                     Text("\uD83D\uDCCD", fontSize = 13.sp)
-                    Text("Krakow", fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = Dark)
+                    Text(stringResource(R.string.location_krakow), fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, color = Dark)
                 }
                 Box(
                     modifier = Modifier.size(36.dp).clip(CircleShape).background(Coral)
@@ -117,7 +118,7 @@ fun HomeScreen(
                 ) {
                     Text("enjoy's", fontSize = 16.sp, fontWeight = FontWeight.Black, color = Color.White)
                     Text(
-                        "MEMBER",
+                        stringResource(R.string.card_member),
                         fontSize = 9.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.5.sp,
                         color = Color.White,
                         modifier = Modifier
@@ -140,13 +141,13 @@ fun HomeScreen(
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        userEmail ?: "Member",
+                        userEmail ?: stringResource(R.string.member_fallback),
                         fontSize = 14.sp, fontWeight = FontWeight.ExtraBold,
                         color = Color.White, lineHeight = 20.sp
                     )
                 }
                 Text(
-                    "Tap to show QR code",
+                    stringResource(R.string.tap_to_show_qr),
                     fontSize = 13.sp, fontWeight = FontWeight.Black, color = Dark,
                     modifier = Modifier.align(Alignment.BottomCenter)
                         .shadow(4.dp, RoundedCornerShape(99.dp))
@@ -173,7 +174,7 @@ fun HomeScreen(
                 ) {
                     Text("enjoy's", fontSize = 16.sp, fontWeight = FontWeight.Black, color = Color.White)
                     Text(
-                        "MEMBER",
+                        stringResource(R.string.card_member),
                         fontSize = 9.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.5.sp,
                         color = Color.White,
                         modifier = Modifier
@@ -193,11 +194,11 @@ fun HomeScreen(
                         Icon(Icons.Outlined.Lock, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
                     }
                     Spacer(Modifier.height(10.dp))
-                    Text("Log in or join our club", fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, lineHeight = 20.sp)
-                    Text("to use best available offers", fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, lineHeight = 20.sp)
+                    Text(stringResource(R.string.log_in_or_join), fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, lineHeight = 20.sp)
+                    Text(stringResource(R.string.to_use_best_offers), fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, color = Color.White, lineHeight = 20.sp)
                 }
                 Text(
-                    "Log in / Join",
+                    stringResource(R.string.log_in_join),
                     fontSize = 13.sp, fontWeight = FontWeight.Black, color = Dark,
                     modifier = Modifier.align(Alignment.BottomCenter)
                         .shadow(4.dp, RoundedCornerShape(99.dp))
@@ -217,7 +218,7 @@ fun HomeScreen(
                 colors = ButtonDefaults.buttonColors(containerColor = Coral),
                 elevation = ButtonDefaults.buttonElevation(defaultElevation = 6.dp)
             ) {
-                Text("Explore places", fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
+                Text(stringResource(R.string.explore_places), fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
             }
             Box(
                 modifier = Modifier.size(52.dp)
@@ -245,9 +246,9 @@ fun HomeScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text("Hot offers", fontSize = 20.sp, fontWeight = FontWeight.Black)
+            Text(stringResource(R.string.hot_offers), fontSize = 20.sp, fontWeight = FontWeight.Black)
             Text(
-                "See all",
+                stringResource(R.string.see_all),
                 fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, color = Coral,
                 modifier = Modifier
                     .background(Color(0x1FF4574D), RoundedCornerShape(99.dp))
@@ -309,7 +310,7 @@ fun HomeScreen(
                                 ) {
                                     Icon(
                                         if (isFav) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
-                                        contentDescription = if (isFav) "Remove from favorites" else "Add to favorites",
+                                        contentDescription = if (isFav) stringResource(R.string.remove_from_favorites) else stringResource(R.string.add_to_favorites),
                                         tint = Coral,
                                         modifier = Modifier.size(16.dp)
                                     )
@@ -328,7 +329,7 @@ fun HomeScreen(
                                             val badge = when (d.discountType) {
                                                 "PERCENTAGE" -> "-${d.value?.toInt()}%"
                                                 "FIXED_AMOUNT" -> "-${d.value?.toInt()}"
-                                                else -> "Free"
+                                                else -> stringResource(R.string.discount_free)
                                             }
                                             Text(
                                                 badge,
@@ -340,7 +341,7 @@ fun HomeScreen(
                                         }
                                         if (r.activeDiscounts.size > 1) {
                                             Text(
-                                                "+${r.activeDiscounts.size - 1} more",
+                                                stringResource(R.string.more_discounts, r.activeDiscounts.size - 1),
                                                 fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = Coral,
                                                 modifier = Modifier
                                                     .background(Color(0x1FF4574D), RoundedCornerShape(99.dp))
@@ -374,7 +375,7 @@ fun HomeScreen(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(error!!, fontWeight = FontWeight.Bold, color = TextSecondary)
                     Spacer(Modifier.height(12.dp))
-                    TextButton(onClick = { vm.load() }) { Text("Retry", color = Coral, fontWeight = FontWeight.ExtraBold) }
+                    TextButton(onClick = { vm.load() }) { Text(stringResource(R.string.retry), color = Coral, fontWeight = FontWeight.ExtraBold) }
                 }
             }
         }
